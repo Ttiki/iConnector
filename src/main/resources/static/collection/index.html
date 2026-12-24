@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>iConnector · Data collection</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Data collection</h1>
+        <p>Create a dataset by designing its entry form.</p>
+    </div>
+
+    <div>
+        <strong id="organisation"></strong>
+        <div id="username"></div>
+    </div>
+
+    <form id="logout" method="post">
+        <input id="logout-token" type="hidden">
+        <button>Sign out</button>
+    </form>
+</header>
+
+<main>
+    <aside>
+        <h2>Your datasets</h2>
+
+        <div class="actions">
+            <button id="new" type="button">New dataset</button>
+            <button id="refresh" type="button">Refresh</button>
+        </div>
+
+        <nav id="datasets" aria-label="Saved datasets"></nav>
+    </aside>
+
+    <section class="editor">
+        <h2>Form designer</h2>
+
+        <div id="status" role="status" aria-live="polite">
+            Loading your workspace…
+        </div>
+
+        <div class="version-bar">
+            <label for="version">Viewing</label>
+
+            <select id="version">
+                <option value="">Draft</option>
+            </select>
+
+            <a id="template" hidden>Download CSV template</a>
+        </div>
+
+        <form id="designer">
+            <fieldset id="workspace">
+                <legend>Dataset definition</legend>
+
+                <div class="metadata">
+                    <label>
+                        Dataset name
+                        <input
+                                id="name"
+                                required
+                                maxlength="120"
+                                autocomplete="off"
+                        >
+                    </label>
+
+                    <label>
+                        Programme ID
+                        <input
+                                id="programme"
+                                required
+                                pattern="[A-Za-z_][A-Za-z0-9_-]{0,63}"
+                                maxlength="64"
+                                autocomplete="off"
+                        >
+                    </label>
+                </div>
+
+                <p>
+                    Field IDs are the column names used in file templates.
+                    Record keys identify the same record across submissions.
+                </p>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Field ID</th>
+                            <th>Label</th>
+                            <th>Type</th>
+                            <th>Required</th>
+                            <th>Record key</th>
+                            <th>Decimal precision / scale</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="fields"></tbody>
+                    </table>
+                </div>
+
+                <button id="add-field" type="button">Add field</button>
+            </fieldset>
+
+            <div class="actions">
+                <button id="save" type="submit">Save draft</button>
+
+                <button id="publish" type="button" class="primary">
+                    Publish and create table
+                </button>
+            </div>
+        </form>
+
+        <p class="hint">
+            Published versions stay available.
+            Publishing an edited draft creates a new version and a separate
+            table; earlier data is retained.
+        </p>
+    </section>
+
+    <section class="preview-panel">
+        <h2>Form preview</h2>
+        <p>This shows the entry form generated from your fields.</p>
+
+        <fieldset id="preview" disabled>
+            <legend>Entry fields</legend>
+        </fieldset>
+    </section>
+</main>
+</body>
+</html>
