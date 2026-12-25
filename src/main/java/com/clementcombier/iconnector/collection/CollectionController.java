@@ -26,14 +26,14 @@ import org.springframework.web.bind.annotation.*;
 )
 public class CollectionController {
     private final DatasetRegistry registry;
-    private final CollectionSettings settings;
+    private final OrganisationRegistry organisations;
 
     public CollectionController(
             DatasetRegistry registry,
-            CollectionSettings settings
+            OrganisationRegistry organisations
     ) {
         this.registry = registry;
-        this.settings = settings;
+        this.organisations = organisations;
     }
 
     public record Edit(int revision, DatasetSchema definition) {
@@ -57,20 +57,21 @@ public class CollectionController {
     }
 
     @GetMapping("/session")
-    public Map<String, String> session(
+    public Map<String, Object> session(
             Principal principal,
             CsrfToken csrf
-    ) {
+    ) throws SQLException {
         var account = account(principal);
 
         return Map.of(
                 "username", account.username(),
                 "organisationId", account.organisationId(),
+                "organisationName", account.organisationName(),
+                "administrator", account.administrator(),
                 "csrfHeader", csrf.getHeaderName(),
                 "csrfToken", csrf.getToken()
         );
     }
-
     @GetMapping("/datasets")
     public List<DatasetRegistry.Summary> list(
             Principal principal
@@ -178,8 +179,10 @@ public class CollectionController {
                 .body(header.getBytes(StandardCharsets.UTF_8));
     }
 
-    private CollectionSettings.Account account(Principal principal) {
-        return settings.account(principal.getName());
+    private OrganisationRegistry.Account account(
+            Principal principal
+    ) throws SQLException {
+        return organisations.account(principal.getName());
     }
 
     @ExceptionHandler(DatasetRegistry.NotFound.class)

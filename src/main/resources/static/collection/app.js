@@ -365,7 +365,8 @@ window.addEventListener("beforeunload", event => {
 run(async () => {
     const session = await initialiseSession();
 
-    byId("organisation").textContent = session.organisationId;
+    byId("organisation").textContent = session.organisationName;
+    byId("administration").hidden = !session.administrator;
     byId("username").textContent = session.username;
 
     byId("logout").action = appUrl("logout");

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>iConnector · Administration</title>
+
+    <link rel="stylesheet" href="../collection/styles.css">
+    <script type="module" src="admin.js"></script>
+</head>
+<body class="administration">
+<header>
+    <div>
+        <h1>Administration</h1>
+        <p id="identity"></p>
+    </div>
+
+    <a href="../collection/index.html">Open form designer</a>
+
+    <form id="logout" method="post">
+        <input id="logout-token" type="hidden">
+        <button>Sign out</button>
+    </form>
+</header>
+
+<main>
+    <section class="wide">
+        <div id="status" role="status" aria-live="polite">
+            Loading administration…
+        </div>
+
+        <button id="refresh" type="button">Refresh</button>
+    </section>
+
+    <section>
+        <h2>Organisations</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Purpose</th>
+            </tr>
+            </thead>
+            <tbody id="organisations"></tbody>
+        </table>
+
+        <form id="organisation-form">
+            <h2>Add an organisation</h2>
+
+            <label>
+                Name
+                <input
+                        id="organisation-name"
+                        required
+                        maxlength="120"
+                        autocomplete="organization"
+                >
+            </label>
+
+            <button type="submit">Create organisation</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Create an account</h2>
+
+        <form id="account-form">
+            <label>
+                Organisation
+                <select id="account-organisation" required></select>
+            </label>
+
+            <label>
+                Username or email
+                <input
+                        id="account-username"
+                        required
+                        maxlength="128"
+                        autocomplete="off"
+                >
+            </label>
+
+            <label>
+                Initial password
+                <input
+                        id="account-password"
+                        type="password"
+                        required
+                        minlength="12"
+                        maxlength="64"
+                        autocomplete="new-password"
+                >
+            </label>
+
+            <label class="checkbox">
+                <input id="account-administrator" type="checkbox">
+                Installation administrator
+            </label>
+
+            <p>
+                Installation administrators can manage all organisations
+                and accounts.
+            </p>
+
+            <button type="submit">Create account</button>
+        </form>
+    </section>
+
+    <section class="wide">
+        <h2>Accounts</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Organisation</th>
+                <th>Role</th>
+            </tr>
+            </thead>
+            <tbody id="accounts"></tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

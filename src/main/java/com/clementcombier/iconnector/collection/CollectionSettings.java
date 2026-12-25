@@ -1,18 +1,10 @@
 package com.clementcombier.iconnector.collection;
 
-import java.nio.charset.StandardCharsets;
-import java.util.HashSet;
-import java.util.List;
-
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.security.access.AccessDeniedException;
 
-/** Configures the initial collection accounts and their organisation membership. */
+/** Enables data collection; organisations and accounts are stored in PostgreSQL. */
 @ConfigurationProperties("iconnector.collection")
-public record CollectionSettings(
-        boolean enabled,
-        List<Account> accounts
-) {
+public record CollectionSettings(boolean enabled) {
     public record Account(
             String username,
             String password,

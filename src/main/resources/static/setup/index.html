@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>iConnector · Installation</title>
+
+    <link rel="stylesheet" href="../collection/styles.css">
+    <script type="module" src="setup.js"></script>
+</head>
+<body class="installation">
+<header>
+    <div>
+        <h1>Install iConnector</h1>
+        <p>Create your administrative organisation and first administrator.</p>
+    </div>
+</header>
+
+<main>
+    <section>
+        <div id="status" role="status" aria-live="polite">
+            Checking installation…
+        </div>
+
+        <form id="installation">
+            <fieldset id="workspace" disabled>
+                <legend>Administrative organisation</legend>
+
+                <label>
+                    Organisation name
+                    <input
+                            id="organisation-name"
+                            required
+                            maxlength="120"
+                            autocomplete="organization"
+                    >
+                </label>
+
+                <details>
+                    <summary>
+                        Reuse an organisation from an earlier installation
+                    </summary>
+
+                    <p>
+                        If you already created datasets, enter their organisation
+                        ID to retain access. Otherwise leave this empty.
+                    </p>
+
+                    <label>
+                        Existing organisation ID
+                        <input
+                                id="organisation-id"
+                                pattern="[A-Za-z_][A-Za-z0-9_-]{0,63}"
+                                maxlength="64"
+                                autocomplete="off"
+                        >
+                    </label>
+                </details>
+
+                <h2>First administrator</h2>
+
+                <label>
+                    Username or email
+                    <input
+                            id="username"
+                            required
+                            maxlength="128"
+                            autocomplete="username"
+                    >
+                </label>
+
+                <label>
+                    Password
+                    <input
+                            id="password"
+                            type="password"
+                            required
+                            minlength="12"
+                            maxlength="64"
+                            autocomplete="new-password"
+                    >
+                </label>
+
+                <label>
+                    Confirm password
+                    <input
+                            id="confirmation"
+                            type="password"
+                            required
+                            minlength="12"
+                            maxlength="64"
+                            autocomplete="new-password"
+                    >
+                </label>
+
+                <p>
+                    Use 12–64 characters.
+                    This account will manage organisations and user accounts.
+                </p>
+
+                <button type="submit" class="primary">
+                    Create organisation and administrator
+                </button>
+            </fieldset>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -265,3 +265,47 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+.installation main {
+    max-width: 42rem;
+    margin: auto;
+    grid-template-columns: 1fr;
+}
+
+.installation form label,
+.administration form label {
+    margin: 1rem 0;
+}
+
+.installation details {
+    margin: 1.5rem 0;
+}
+
+.installation h2 {
+    margin-top: 1.5rem;
+}
+
+.administration main {
+    max-width: 80rem;
+    margin: auto;
+    grid-template-columns: 1fr 1fr;
+}
+
+.administration .wide {
+    grid-column: 1 / -1;
+}
+
+.administration form h2 {
+    margin-top: 1.5rem;
+}
+
+.checkbox {
+    flex-direction: row;
+    align-items: center;
+}
+
+@media (max-width: 750px) {
+    .administration main {
+        grid-template-columns: 1fr;
+    }
+}
