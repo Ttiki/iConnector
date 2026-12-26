@@ -3,7 +3,8 @@ import {
     initialiseSession,
     request,
     templateUrl,
-    appUrl
+    appUrl,
+    entryUrl
 } from "./api.js";
 
 import {
@@ -64,6 +65,18 @@ function controls() {
             state.detail.dataset.id,
             version
         );
+    }
+    byId("enter-data").hidden =
+        !version || !state.detail || state.busy;
+
+    if (version && state.detail) {
+        byId("enter-data").href = entryUrl(
+            state.detail.dataset.id,
+            version
+        );
+
+        byId("enter-data").textContent =
+            `Enter data (published v${version})`;
     }
 }
 

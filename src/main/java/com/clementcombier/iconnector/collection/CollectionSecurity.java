@@ -126,7 +126,7 @@ public class CollectionSecurity {
                                 "/error",
                                 "/api/health",
                                 "/setup/**",
-                                "/collection/styles.css",
+                                "/collection/style.css",
                                 "/api/installation",
                                 "/api/installation/setup"
                         ).permitAll()

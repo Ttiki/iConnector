@@ -1,5 +1,5 @@
 /** Calls the collection API using the signed-in session and its CSRF token. */
-const root = new URL("../../", import.meta.url);
+const root = new URL("../", import.meta.url);
 const api = new URL("api/collection/", root);
 
 let session;
@@ -18,6 +18,17 @@ export function templateUrl(id, version) {
         `datasets/${id}/versions/${version}/template.csv`,
         api
     ).href;
+}
+
+export function entryUrl(id, version) {
+    const url = new URL("collection/entry.html", root);
+
+    url.search = new URLSearchParams({
+        dataset: id,
+        version: String(version)
+    });
+
+    return url.href;
 }
 
 export async function request(path, method = "GET", body) {
@@ -48,9 +59,14 @@ export async function request(path, method = "GET", body) {
     const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-        throw new Error(
+        const error = new Error(
             result.detail || `Request failed (${response.status}).`
         );
+
+        error.issues = result.issues || [];
+        error.status = response.status;
+
+        throw error;
     }
 
     return result;

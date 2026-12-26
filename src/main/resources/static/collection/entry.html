@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>iConnector · Enter data</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="entry.css">
+    <script type="module" src="entry.js"></script>
+</head>
+<body class="entry">
+<header>
+    <div>
+        <h1 id="title">Enter data</h1>
+        <p id="context"></p>
+    </div>
+
+    <div>
+        <strong id="organisation"></strong>
+        <div id="username"></div>
+    </div>
+
+    <a href="index.html">Back to form designer</a>
+
+    <form id="logout" method="post">
+        <input id="logout-token" type="hidden">
+        <button>Sign out</button>
+    </form>
+</header>
+
+<main>
+    <section>
+        <div id="status" role="status" aria-live="polite">
+            Loading the published form…
+        </div>
+
+        <form id="entry-form">
+            <fieldset id="record-fields" disabled>
+                <legend>Entry fields</legend>
+            </fieldset>
+
+            <div class="actions">
+                <button
+                        id="save-record"
+                        type="submit"
+                        class="primary"
+                        disabled
+                >
+                    Save record
+                </button>
+
+                <button id="new-record" type="button" disabled>
+                    New record
+                </button>
+            </div>
+        </form>
+
+        <p class="hint">
+            Fields marked * are required.
+            Each record identifier must be unique within this dataset version.
+        </p>
+    </section>
+</main>
+</body>
+</html>

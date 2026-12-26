@@ -3,7 +3,7 @@ import {
     initialiseSession,
     request,
     appUrl
-} from "../collection/js/api.js";
+} from "../collection/api.js";
 
 const byId = id => document.getElementById(id);
 
