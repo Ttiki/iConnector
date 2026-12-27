@@ -1,5 +1,6 @@
 package com.clementcombier.iconnector.collection;
 
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -83,45 +84,17 @@ public class RecordStore {
             throw new InvalidRecord(checked.issues());
         }
 
-        var columns = new ArrayList<>(List.of(
-                "_organisation_id",
-                "_programme_id",
-                "_schema_version",
-                "_submitted_by"
-        ));
-
-        definition.fields().stream()
-                .map(DatasetSchema.Field::id)
-                .forEach(columns::add);
-
-        String sql = "INSERT INTO "
-                + table(published.version().tableName())
-                + " ("
-                + columns.stream()
-                .map(RecordStore::quote)
-                .collect(Collectors.joining(", "))
-                + ") VALUES ("
-                + String.join(
-                ", ",
-                Collections.nCopies(columns.size(), "?")
-        )
-                + ") RETURNING \"_submitted_at\"";
+        String sql = insertSql(published);
 
         try (var connection = dataSource.getConnection();
              var insert = connection.prepareStatement(sql)) {
-            insert.setString(1, organisation);
-            insert.setString(2, definition.programmeId());
-            insert.setInt(3, published.version().version());
-            insert.setString(4, actor);
-
-            int index = 5;
-
-            for (var field : definition.fields()) {
-                insert.setObject(
-                        index++,
-                        checked.values().get(field.id())
-                );
-            }
+            bind(
+                    insert,
+                    published,
+                    organisation,
+                    actor,
+                    checked.values()
+            );
 
             try (var rows = insert.executeQuery()) {
                 rows.next();
@@ -155,7 +128,53 @@ public class RecordStore {
         }
     }
 
-    private static String table(String name) {
+    /** Shares the insert contract between manual records and CSV batches. */
+    static String insertSql(DatasetRegistry.Published published) {
+        var columns = new ArrayList<>(List.of(
+                "_organisation_id",
+                "_programme_id",
+                "_schema_version",
+                "_submitted_by"
+        ));
+
+        published.definition().fields().stream()
+                .map(DatasetSchema.Field::id)
+                .forEach(columns::add);
+
+        return "INSERT INTO "
+                + table(published.version().tableName())
+                + " ("
+                + columns.stream()
+                .map(RecordStore::quote)
+                .collect(Collectors.joining(", "))
+                + ") VALUES ("
+                + String.join(
+                ", ",
+                Collections.nCopies(columns.size(), "?")
+        )
+                + ") RETURNING \"_submitted_at\"";
+    }
+
+    static void bind(
+            PreparedStatement insert,
+            DatasetRegistry.Published published,
+            String organisation,
+            String actor,
+            Map<String, Object> values
+    ) throws SQLException {
+        insert.setString(1, organisation);
+        insert.setString(2, published.definition().programmeId());
+        insert.setInt(3, published.version().version());
+        insert.setString(4, actor);
+
+        int index = 5;
+
+        for (var field : published.definition().fields()) {
+            insert.setObject(index++, values.get(field.id()));
+        }
+    }
+
+    static String table(String name) {
         String[] parts = name.split("\\.", -1);
 
         if (parts.length != 2
@@ -171,7 +190,7 @@ public class RecordStore {
         return quote(parts[0]) + "." + quote(parts[1]);
     }
 
-    private static String quote(String value) {
+    static String quote(String value) {
         return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 }

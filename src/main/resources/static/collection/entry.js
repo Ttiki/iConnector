@@ -2,7 +2,8 @@
 import {
     initialiseSession,
     request,
-    appUrl
+    appUrl,
+    csvUrl
 } from "./api.js";
 
 import { renderFormFields } from "./form-fields.js";
@@ -117,6 +118,9 @@ async function initialise() {
         byId("logout").action = appUrl("logout");
         byId("logout-token").name = "_csrf";
         byId("logout-token").value = session.csrfToken;
+
+        byId("open-csv").href = csvUrl(dataset, version);
+        byId("open-csv").hidden = false;
 
         const validDataset =
             /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

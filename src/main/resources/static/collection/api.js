@@ -31,6 +31,37 @@ export function entryUrl(id, version) {
     return url.href;
 }
 
+export function csvUrl(id, version) {
+    const url = new URL("collection/csv.html", root);
+
+    url.search = new URLSearchParams({
+        dataset: id,
+        version: String(version)
+    });
+
+    return url.href;
+}
+
+export async function upload(path, file) {
+    const body = new FormData();
+    body.set("file", file, file.name);
+
+    const headers = {
+        Accept: "application/json"
+    };
+
+    if (session) {
+        headers[session.csrfHeader] = session.csrfToken;
+    }
+
+    return readResponse(await fetch(new URL(path, api), {
+        method: "POST",
+        headers,
+        body,
+        credentials: "same-origin"
+    }));
+}
+
 export async function request(path, method = "GET", body) {
     const headers = {
         Accept: "application/json"
@@ -51,6 +82,10 @@ export async function request(path, method = "GET", body) {
         body: body === undefined ? undefined : JSON.stringify(body)
     });
 
+    return readResponse(response);
+}
+
+async function readResponse(response) {
     if (response.status === 401) {
         location.assign(appUrl("login"));
         throw new Error("Please sign in again.");
@@ -64,6 +99,7 @@ export async function request(path, method = "GET", body) {
         );
 
         error.issues = result.issues || [];
+        error.report = result.report;
         error.status = response.status;
 
         throw error;

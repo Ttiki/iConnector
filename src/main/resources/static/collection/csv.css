@@ -1,0 +1,21 @@
+.entry main {
+    max-width: 72rem;
+}
+
+#upload-form {
+    margin: 1.5rem 0;
+}
+
+#report h2 {
+    margin-top: 1.5rem;
+}
+
+#sample td {
+    max-width: 24rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#issues td:last-child {
+    min-width: 18rem;
+}
